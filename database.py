@@ -15,9 +15,12 @@ def buscar_contatos_pendentes():
         print(f"Erro ao buscar contatos no Supabase: {e}")
         return []
 
-def marcar_mensagem_como_enviada(contato_id):
-    """Atualiza o status do contato indicando que a mensagem foi enviada."""
+def marcar_mensagem_como_enviada(contato_id, mensagem):
+    """Marca o contato como atendido e guarda o texto enviado, para consulta posterior."""
     try:
-        supabase.table("contatos").update({"mensagem_enviada": True}).eq("id", contato_id).execute()
+        supabase.table("contatos").update({
+            "mensagem_enviada": True,
+            "mensagem_texto": mensagem
+        }).eq("id", contato_id).execute()
     except Exception as e:
         print(f"Erro ao atualizar o contato {contato_id}: {e}")
